@@ -1,3 +1,4 @@
+```
 @prefix : <https://www.w3.org/ns/did/core-vocabulary#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -163,3 +164,4 @@
     rdfs:domain :Service ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#service-endpoints" ;
 .
+```
