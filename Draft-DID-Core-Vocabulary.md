@@ -1,4 +1,3 @@
-```
 @prefix : <https://www.w3.org/ns/did/core-vocabulary#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -14,8 +13,8 @@
 #    Classes
 #################################################################
 
-:DIDDocument a rdfs:Class ;
-    rdfs:comment "Top level class for DID Documents" ;
+:DIDSubject a rdfs:Class ;
+    rdfs:comment "Top level class for resources identified via a DID subject" ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#core-properties" ;
     rdfs:label "DID Document" ;
 .
@@ -79,14 +78,8 @@
 #    Properties
 #################################################################
 
-:subject a rdf:Property ;
-    rdfs:domain :DIDDocument ;
-    rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#did-subject" ;
-.
-
-
 :alsoKnownAs a rdf:Property ;
-    rdfs:domain :DIDDocument ;
+    rdfs:domain :DIDSubject ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#did-subject" ;
 .
 
@@ -103,7 +96,7 @@
 
 
 :assertionMethod a rdf:Property ;
-    rdfs:domain :DIDDocument ;
+    rdfs:domain :DIDSubject ;
     rdfs:range :VerificationMethod ;
     rdfs:comment "The assertionMethod property is used to express a verification relationship which indicates that a verification method can be used to verify a proof that a statement was asserted on behalf of the DID subject." ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#assertionmethod" ;
@@ -111,7 +104,7 @@
 
 
 :authentication a rdf:Property ;
-    rdfs:domain :DIDDocument ;
+    rdfs:domain :DIDSubject ;
     rdfs:range :VerificationMethod ;
     rdfs:comment "Authentication is a verification relationship which an entity can use to prove it is the DID subject or acting on behalf of the DID Subject as a DID Controller." ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#authentication" ;
@@ -119,7 +112,7 @@
 
 
 :capabilityDelegation a rdf:Property ;
-    rdfs:domain :DIDDocument ;
+    rdfs:domain :DIDSubject ;
     rdfs:range :VerificationMethod ;
     rdfs:comment "The capabilityDelegation property is used to express a verification relationship which an entity can use to grant capabilities as the DID subject or on behalf of the DID subject to other capability invokers. " ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#capabilitydelegation" ;
@@ -127,7 +120,7 @@
 
 
 :capabilityInvocation a rdf:Property ;
-    rdfs:domain :DIDDocument ;
+    rdfs:domain :DIDSubject ;
     rdfs:range :VerificationMethod ;
     rdfs:comment "The capabilityInvocation property is used to express a verification relationship which an entity can use to invoke capabilities as the DID subject or on behalf of the DID subject." ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#capabilityinvocation" ;
@@ -135,7 +128,7 @@
 
 
 :keyAgreement a rdf:Property ;
-    rdfs:domain :DIDDocument ;
+    rdfs:domain :DIDSubject ;
     rdfs:range :VerificationMethod ;
     rdfs:comment "The keyAgreement property is used to express a verification relationship which an entity can use to engage in key agreement protocols on behalf of the DID subject." ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#keyagreement" ;
@@ -161,7 +154,7 @@
 
 
 :service a rdf:Property ;
-    rdfs:domain :DIDDocument ;
+    rdfs:domain :DIDSubject ;
     rdfs:range :Service ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#service-endpoints" ;
 .
@@ -170,5 +163,3 @@
     rdfs:domain :Service ;
     rdfs:isDefinedBy "https://www.w3.org/TR/did-core/#service-endpoints" ;
 .
-
-```
